@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শারদীয়া দুর্গোৎসব - স্পেশাল গান</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ff4e50, #f9d423);
+            font-family: Arial, sans-serif;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .player-container {
+            background: #ffffffdd;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #d32f2f;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        audio {
+            width: 100%;
+            margin: 15px 0;
+        }
+
+        .playlist {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .playlist ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .playlist li {
+            padding: 12px;
+            background: #fff;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            border: 1px solid #ddd;
+            transition: 0.3s;
+        }
+
+        .playlist li:hover {
+            background: #ffebee;
+            border-color: #d32f2f;
+        }
+
+        .footer-credit {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px dashed #ccc;
+            font-size: 14px;
+            color: #444;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="player-container">
+        <h1>🪔 শারদীয়া সুর 🪔</h1>
+        <p class="subtitle">আগমনীর সেরা গানের সম্ভার</p>
+        
+        <div class="now-playing">
+            <h2 id="song-title">গান সিলেক্ট করুন</h2>
+            <p id="artist-name">-</p>
+        </div>
+
+        <audio id="audio-player" controls></audio>
+
+        <div class="playlist">
+            <h3>🎵 পূজোর প্লেলিস্ট</h3>
+            <ul id="playlist-items"></ul>
+        </div>
+
+        <div class="footer-credit">
+            Developed with ❤️ by অরিত্র অধিকারী
+        </div>
+    </div>
+
+    <script>
+        const songs = [
+            {
+                title: "Dhaak Baje Kash Baje",
+                artist: "Traditional Dhak",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+            },
+            {
+                title: "Agomoni Gaan",
+                artist: "Special Track",
+                src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+            }
+        ];
+
+        const audioPlayer = document.getElementById('audio-player');
+        const songTitle = document.getElementById('song-title');
+        const artistName = document.getElementById('artist-name');
+        const playlistItems = document.getElementById('playlist-items');
+
+        songs.forEach((song, index) => {
+            const li = document.createElement('li');
+            li.innerHTML = `<strong>${song.title}</strong> - ${song.artist}`;
+            li.onclick = () => loadAndPlaySong(index);
+            playlistItems.appendChild(li);
+        });
+
+        function loadAndPlaySong(index) {
+            const selectedSong = songs[index];
+            songTitle.innerText = selectedSong.title;
+            artistName.innerText = selectedSong.artist;
+            audioPlayer.src = selectedSong.src;
+            audioPlayer.play();
+        }
+
+        songTitle.innerText = songs[0].title;
+        artistName.innerText = songs[0].artist;
+        audioPlayer.src = songs[0].src;
+    </script>
+
+</body>
+</html>
